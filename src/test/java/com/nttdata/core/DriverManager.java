@@ -8,6 +8,8 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import java.time.Duration;
+
 
 public class DriverManager {
     private static WebDriver driver;
@@ -18,6 +20,7 @@ public class DriverManager {
     }
 
     @Before(order = 0)
+
     public void setUp() {
         // Detectar SO
         String os = System.getProperty("os.name").toLowerCase();
@@ -37,7 +40,9 @@ public class DriverManager {
 
         driver = new ChromeDriver();
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
+
 
     @Before(order = 1)
     public void setScenario(Scenario scenario) {

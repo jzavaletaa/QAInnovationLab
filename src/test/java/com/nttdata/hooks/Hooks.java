@@ -9,10 +9,11 @@ import org.openqa.selenium.WebDriver;
 
 
 public class Hooks {
-    WebDriver driver = DriverManager.getDriver();
 
     @AfterStep
     public void takeScreenshot(Scenario scenario) {
+
+        WebDriver driver = DriverManager.getDriver();
 
         byte[] screenshot = ((TakesScreenshot) driver)
                 .getScreenshotAs(OutputType.BYTES);

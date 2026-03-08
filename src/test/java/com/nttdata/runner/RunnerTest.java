@@ -7,12 +7,8 @@ import io.cucumber.junit.CucumberOptions;
 @RunWith(Cucumber.class)
 @CucumberOptions(
         features = "src/test/resources/features",
-        glue = {"com.nttdata.stepsdefinitions"},
-        plugin = {"pretty",
-                "html:target/cucumber-report.html",
-                "json:target/cucumber.json"
-        },
-        tags = "@busquedaProducto"
+        glue = {"com.nttdata.stepsdefinitions","com.nttdata.hooks","com.nttdata.core"},
+        plugin = {"pretty","html:target/cucumber-report.html"}
 )
 public class RunnerTest {
 }
